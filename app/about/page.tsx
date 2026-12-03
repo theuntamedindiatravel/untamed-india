@@ -1,10 +1,8 @@
 'use client';
-import { Suspense } from 'react';
 import { stats } from '@/lib/data';
 import styles from './About.module.css';
 import Link from 'next/link';
 import { Leaf, Users, Star, Shield, Camera, Heart } from 'lucide-react';
-import OurGuidesSection from '@/components/OurGuidesSection';
 
 const reasons = [
   {
@@ -236,10 +234,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      <Suspense fallback={null}>
-        <OurGuidesSection />
-      </Suspense>
 
       {/* Purpose */}
       <section className={styles.section} id="conservation" style={{ backgroundColor: 'var(--cream)' }}>

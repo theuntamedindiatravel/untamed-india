@@ -7,12 +7,6 @@ import styles from './Navbar.module.css';
 import { useHeroInView } from '@/lib/heroStore';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
-function scrollToGuidesSection() {
-  requestAnimationFrame(() => {
-    document.getElementById('guides')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-}
-
 const MENU_LINKS = [
   { label: 'Destinations', href: '/#destinations' },
   { label: 'Journeys', href: '/tours' },
@@ -53,14 +47,6 @@ export default function Navbar() {
   const goBack = () => {
     try {
       // Dismiss in-page overlays first (stay on the same route).
-      if (path === '/about' && searchParams.get('guide')) {
-        const next = new URLSearchParams(searchParams.toString());
-        next.delete('guide');
-        const qs = next.toString();
-        router.replace(qs ? `${path}?${qs}` : path, { scroll: false });
-        scrollToGuidesSection();
-        return;
-      }
       if (path === '/' && (searchParams.get('story') || searchParams.get('register') === '1')) {
         const next = new URLSearchParams(searchParams.toString());
         next.delete('story');
